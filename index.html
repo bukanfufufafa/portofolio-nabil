@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabil Rizky Ramadhan Setiawan - Game Developer</title>
+<meta name="description" content="Portofolio Nabil Rizky Ramadhan Setiawan, mahasiswa Rekayasa Perangkat Lunak UPI dan game developer (Unity, Godot).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  CARA GANTI GAMBAR
+  1. Buat folder "images" di sebelah file index.html ini.
+  2. Taruh gambar Anda dengan nama persis seperti di data bawah (cari "img:"), mis.:
+     images/foto-profil.png, images/project-the-falling-order.jpg, images/sertifikat-proker-1.jpg, images/award-gimjam-2026.jpg
+  3. Selama file belum ada, otomatis tampil gambar placeholder.
+  Semua teks (project, pengalaman, sertifikat, award, kontak) ada di blok "DATA" di file script.js.
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<nav><div class="wrap"><a href="#" class="brand"><img src="images/logo-nabil.png" alt="Nabil.Dev" class="nav-logo"></a>
+<ul id="nav-links"><li><a href="#profil" data-i18n="nav.profil">Profil</a></li><li><a href="#project" data-i18n="nav.project">Project</a></li><li><a href="#pengalaman" data-i18n="nav.pengalaman">Pengalaman</a></li><li><a href="#sertifikat" data-i18n="nav.sertifikat">Sertifikat</a></li><li><a href="#award" data-i18n="nav.award">Award</a></li><li><a href="#kontak" data-i18n="nav.kontak">Kontak</a></li></ul>
+<div class="lang-switch" role="group" aria-label="Language switch">
+ <button type="button" data-lang="id" aria-pressed="true">ID</button>
+ <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div></div></nav>
+
+<main>
+ <div class="wrap">
+<header class="hero">
+ <div class="intro">
+  <h1><span>Nabil</span> Rizky Ramadhan Setiawan</h1>
+  <p class="script" id="typing-role" data-text-id="game developer" data-text-en="game developer"></p>
+  <p class="bio" data-i18n="hero.bio">Saya Nabil, seorang Game Developer yang berfokus pada pemrograman dan pengembangan mekanisme permainan, dengan mengutamakan pengalaman bermain yang interaktif, fungsional, dan menarik.</p>
+  <div class="btns"><a class="btn" href="#project" data-i18n="hero.btnProject">Lihat project</a><a href="#kontak" data-i18n="hero.btnContact">Hubungi saya</a></div>
+ </div>
+ <div class="photo hologram" id="foto"></div>
+</header>
+
+<section id="profil">
+ <h2 data-i18n="sec.profil">Profil</h2>
+ <div class="sec-body">
+  <div class="profile">
+   <p data-i18n="profil.p1">Saya mahasiswa S1 Rekayasa Perangkat Lunak UPI yang terbuka untuk peluang sebagai game programmer. Saya membuat game secara mandiri maupun dalam tim game jam, dari prototipe kecil sampai game yang dilombakan.</p>
+   <p data-i18n="profil.p2">Di luar game, saya mengerjakan proyek web dan ERP untuk klien nyata lewat mata kuliah, dan aktif memimpin kepanitiaan serta departemen di himpunan mahasiswa.</p>
+   <p id="skills"></p>
+  </div>
+  <div class="tools-marquee" aria-label="Tools">
+   <div class="tools-track" id="tools-track"></div>
+  </div>
+ </div>
+</section>
+
+<section id="project">
+ <h2 data-i18n="sec.project">Project</h2>
+ <div class="sec-body">
+  <p class="lead" data-i18n="project.lead">Game yang saya buat dan proyek web untuk klien nyata.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="projects"></div>
+ </div>
+</section>
+
+<section id="pengalaman">
+ <h2 data-i18n="sec.pengalaman">Pengalaman &amp; Pendidikan</h2>
+ <div class="sec-body">
+  <p class="lead" data-i18n="pengalaman.lead">Perjalanan organisasi dan pendidikan saya, dari yang terbaru.</p>
+  <div class="filters" id="exp-tabs"></div>
+  <ol class="tl" id="timeline"></ol>
+ </div>
+</section>
+
+<section id="sertifikat">
+ <h2 data-i18n="sec.sertifikat">Sertifikat</h2>
+ <div class="sec-body">
+  <p class="lead" data-i18n="sertifikat.lead">Sertifikat dari program kerja organisasi yang saya ikuti dan pimpin. Klik gambar untuk memperbesar.</p>
+  <div class="certs" id="certs"></div>
+ </div>
+</section>
+
+<section id="award">
+ <h2 data-i18n="sec.award">Award</h2>
+ <div class="sec-body">
+  <p class="lead" data-i18n="award.lead">Penghargaan dari kompetisi yang saya menangkan.</p>
+  <div class="awards" id="awards"></div>
+ </div>
+</section>
+
+<section id="kontak">
+ <h2 data-i18n="sec.kontak">Kontak</h2>
+ <div class="sec-body">
+  <div class="contact">
+   <p data-i18n="kontak.lead">Mari bicara soal game atau proyek berikutnya. Cara tercepat lewat email, biasanya saya balas dalam beberapa hari.</p>
+   <a class="mail" id="mail"></a>
+   <ul id="contacts"></ul>
+  </div>
+ </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Nabil Rizky Ramadhan Setiawan</div></footer>
+
+<dialog id="dlg"><img id="dimg" alt=""><p id="dcap"></p><form method="dialog"><button class="btn">Tutup</button></form></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
