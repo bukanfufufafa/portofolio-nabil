@@ -20,11 +20,15 @@
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
-<nav><div class="wrap"><a href="#" class="brand"><img src="images/logo-nabil.png" alt="Nabil.Dev" class="nav-logo"></a>
+<nav><div class="wrap">
+<button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<a href="#" class="brand"><img src="images/logo-nabil.png" alt="Nabil.Dev" class="nav-logo"></a>
 <ul id="nav-links"><li><a href="#profil" data-i18n="nav.profil">Profil</a></li><li><a href="#project" data-i18n="nav.project">Project</a></li><li><a href="#pengalaman" data-i18n="nav.pengalaman">Pengalaman</a></li><li><a href="#sertifikat" data-i18n="nav.sertifikat">Sertifikat</a></li><li><a href="#award" data-i18n="nav.award">Award</a></li><li><a href="#kontak" data-i18n="nav.kontak">Kontak</a></li></ul>
-<div class="lang-switch" role="group" aria-label="Language switch">
- <button type="button" data-lang="id" aria-pressed="true">ID</button>
- <button type="button" data-lang="en" aria-pressed="false">EN</button>
+<div class="nav-actions">
+ <div class="lang-switch" role="group" aria-label="Language switch">
+  <button type="button" data-lang="id" aria-pressed="true">ID</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+ </div>
 </div></div></nav>
 
 <main>

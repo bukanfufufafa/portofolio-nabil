@@ -338,6 +338,18 @@ document.fonts.ready.then(drawTimeline);
  tick();
 })();
 
+/* mobile sidebar toggle */
+const navEl=document.querySelector("nav"),navToggle=$("nav-toggle");
+if(navToggle){
+ navToggle.addEventListener("click",()=>{
+  const open=navEl.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded",String(open));
+ });
+ $("nav-links").addEventListener("click",e=>{
+  if(e.target.closest("a")){navEl.classList.remove("open");navToggle.setAttribute("aria-expanded","false");}
+ });
+}
+
 /* suara klik */
 const clickSfx=new Audio("click.wav");
 clickSfx.volume=0.45;
